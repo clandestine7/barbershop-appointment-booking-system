@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a1f">
+  <meta name="description" content="Request your next haircut at Isaac’s Fade.">
+  <title>Book an Appointment | Isaac’s Fade</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Isaac’s Fade home">
+      <span>ISAAC’S <span class="brand-light">FADE</span></span>
+    </a>
+    <a class="header-link" href="#booking">Book a cut <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy hero-copy-photo">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> YOUR CHAIR IS WAITING</p>
+        <h1 id="hero-title">A fresh cut.<br><span>Your kind of</span> style.</h1>
+        <p class="hero-description">Good cuts, good conversation, no guesswork. Pick your service and a time that works for you.</p>
+        <a class="button button-light" href="#booking">Book your appointment <span aria-hidden="true">↓</span></a>
+        <p class="hero-note"><span class="status-dot" aria-hidden="true"></span> Taking appointment requests</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Inside Isaac’s Fade, with barber chairs and mirrors">
+        <div class="hero-photo-shade" aria-hidden="true"></div>
+        <div class="hero-store-wordmark" aria-hidden="true">ISAAC’S<br><span>FADE</span></div>
+      </div>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div><p class="eyebrow eyebrow-dark">PICK YOUR SERVICE</p><h2 id="services-title">What are we doing today?</h2></div>
+        <p>From a clean fade to a little expert advice, we’ll get you sorted.</p>
+      </div>
+      <ul class="service-list">
+        <li><span class="service-number">01</span><span>Fade cuts</span><span class="service-arrow" aria-hidden="true">↗</span></li>
+        <li><span class="service-number">02</span><span>Shaving</span><span class="service-arrow" aria-hidden="true">↗</span></li>
+        <li><span class="service-number">03</span><span>Hair consultation</span><span class="service-arrow" aria-hidden="true">↗</span></li>
+        <li><span class="service-number">04</span><span>Buzz cuts</span><span class="service-arrow" aria-hidden="true">↗</span></li>
+        <li><span class="service-number">05</span><span>Athletes cut</span><span class="service-arrow" aria-hidden="true">↗</span></li>
+      </ul>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="booking-intro">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> LET’S GET YOU IN</p>
+        <h2 id="booking-title">Want an<br><span>instant glow up?</span></h2>
+        <p>Share a few details and choose a date and time that suit you. Your request will be confirmed right here.</p>
+      </div>
+
+      <div class="form-panel">
+        <p class="form-kicker">APPOINTMENT REQUEST <span>01 / 01</span></p>
+        <form id="appointment-form" novalidate>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" required>
+            </div>
+            <div class="field field-full">
+              <label for="phone">Contact number <span aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 0917 123 4567" required>
+            </div>
+            <div class="field">
+              <label for="barber">Preferred barber <span aria-hidden="true">*</span></label>
+              <select id="barber" name="barber" required>
+                <option value="" selected disabled>Select barber</option>
+                <option value="Isaac">Isaac</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="service">Haircut service <span aria-hidden="true">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option value="Fade cuts">Fade cuts</option>
+                <option value="Shaving">Shaving</option>
+                <option value="Hair consultation">Hair consultation</option>
+                <option value="Buzz cuts">Buzz cuts</option>
+                <option value="Athletes cut">Athletes cut</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="appointment-date">Preferred date <span aria-hidden="true">*</span></label>
+              <input id="appointment-date" name="appointmentDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="appointment-time">Preferred time <span aria-hidden="true">*</span></label>
+              <input id="appointment-time" name="appointmentTime" type="time" required>
+            </div>
+          </div>
+          <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+          <div class="feedback feedback-error" id="form-error" role="alert" hidden></div>
+          <button class="button button-dark submit-button" type="submit">Request appointment <span aria-hidden="true">↗</span></button>
+          <p class="form-footnote">This demo shows your request on screen. It doesn’t send or store your details.</p>
+        </form>
+
+        <section class="confirmation" id="confirmation" aria-labelledby="confirmation-title" tabindex="-1" hidden>
+          <div class="confirmation-icon" aria-hidden="true">✓</div>
+          <p class="eyebrow eyebrow-dark">REQUEST RECEIVED</p>
+          <h3 id="confirmation-title">You’re on the list, <span id="confirm-name"></span>.</h3>
+          <p class="confirmation-copy">Here’s what you requested:</p>
+          <dl class="confirmation-details">
+            <div><dt>Barber</dt><dd id="confirm-barber"></dd></div>
+            <div><dt>Service</dt><dd id="confirm-service"></dd></div>
+            <div><dt>Date &amp; time</dt><dd id="confirm-datetime"></dd></div>
+            <div><dt>Contact</dt><dd id="confirm-phone"></dd></div>
+          </dl>
+          <p class="confirmation-note">This is a demo confirmation, not a stored booking.</p>
+          <button class="text-button" type="button" id="edit-request">Edit your request <span aria-hidden="true">↗</span></button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span>ISAAC’S <span class="brand-light">FADE</span></span></a>
+    <p>Good cuts. Good people. See you soon.</p>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+</body>
+</html>
